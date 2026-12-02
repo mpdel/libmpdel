@@ -6,7 +6,7 @@
 ;; Keywords: multimedia
 ;; URL: https://github.com/mpdel/libmpdel
 ;; Package-Requires: ((emacs "25.1"))
-;; Version: 2.1.0
+;; Version: 2.1.1
 
 ;; This program is free software; you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License as published by
