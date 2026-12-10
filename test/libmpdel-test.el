@@ -148,6 +148,19 @@
                  (Artist . "The Artist")))))
     (should (equal "The Artist" (libmpdel-entity-name (libmpdel-artist (libmpdel-album song)))))))
 
+(ert-deftest libmpdel-test-create-song-from-data-without-album-artist-and-several-song-artists ()
+  (let ((song (libmpdel--create-song-from-data
+               '((Title . "The song")
+                 (file . "foo/song.ogg")
+                 (Date . "1952-08-29")
+                 (Album . "The Album")
+                 (Performer . "The Singer")
+                 (Genre . "The Genre")
+                 (Artist . "Artist 1")
+                 (Artist . "Artist 2")))))
+    (should (equal "Artist 1" (libmpdel-entity-name (nth 0 (libmpdel-artists (libmpdel-album song))))))
+    (should (equal "Artist 2" (libmpdel-entity-name (nth 1 (libmpdel-artists (libmpdel-album song))))))))
+
 (ert-deftest libmpdel-test-current-playlist-p ()
   (should (libmpdel-current-playlist-p 'current-playlist))
   (should-not (libmpdel-current-playlist-p (libmpdel--stored-playlist-create :name "The Playlist")))
