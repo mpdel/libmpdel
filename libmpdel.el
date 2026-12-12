@@ -426,7 +426,7 @@ If the SONG's name is nil, return the filename instead."
    :date (cdr (assq 'Date song-data))
    :artists (libmpdel--artists-create (or
                                (libmpdel-entries song-data 'AlbumArtist)
-                               (list (cdr (assq 'Artist song-data)))))))
+                               (libmpdel-entries song-data 'Artist)))))
 
 (defun libmpdel--create-albums-from-data (data)
   "Return a list of albums from DATA, a server's response."
